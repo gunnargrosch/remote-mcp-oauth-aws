@@ -70,14 +70,14 @@ Give the agent the MCP URL from the stack outputs. Nothing else goes in its conf
 - Signs in with PKCE and sends `resource`,
 - Gets the code back on a loopback port or an `https` redirect.
 
-| Client | Add the server | Sign in | Identifies itself with | Checked |
-|---|---|---|---|---|
-| Kiro CLI | `url` in `.kiro/settings/mcp.json` (below) | `Ctrl+Y` when it says `notes requires OAuth` | Metadata document `https://kiro.dev/oauth/client-metadata.json` | Tested with 3.14.0: sign-in and tool calls |
-| Claude Code | `claude mcp add --transport http notes YOUR_MCP_URL` | `/mcp`, then choose the server | Metadata document `https://claude.ai/oauth/claude-code-client-metadata` | Its client ID tested by `npm run test:live`; commands from [its docs](https://code.claude.com/docs/en/mcp) |
-| OpenCode | `opencode mcp add notes --url YOUR_MCP_URL` | `/mcps`, or `opencode mcp auth notes` | Metadata document `https://opencode.ai/oauth/opencode/client.json`, else registration | Tested with 1.18.35, which registered: sign-in and tool calls |
-| Codex | `codex mcp add notes --url YOUR_MCP_URL` | `codex mcp login notes` (`add` also starts it) | Metadata document `https://chatgpt.com/oauth/codex/client.json` | Tested with 0.180.0: sign-in |
-| Gemini CLI | `gemini mcp add --transport http notes YOUR_MCP_URL` | `/mcp auth notes` | Dynamic Client Registration | From [its docs](https://geminicli.com/docs/tools/mcp-server/), December 2026 |
-| Antigravity | Add a custom server, or `serverUrl` in `~/.gemini/config/mcp_config.json` (below) | Authenticate in the app, or `/mcp` in the CLI, then paste the code | Metadata document or registration | From [its docs](https://antigravity.google/docs/mcp), December 2026 |
+| Client | Add the server | Sign in | Identifies itself with |
+|---|---|---|---|
+| Kiro CLI | `url` in `.kiro/settings/mcp.json` (below) | `Ctrl+Y` when it says `notes requires OAuth` | Metadata document `https://kiro.dev/oauth/client-metadata.json` |
+| Claude Code | `claude mcp add --transport http notes YOUR_MCP_URL` | `/mcp`, then choose the server | Metadata document `https://claude.ai/oauth/claude-code-client-metadata` |
+| OpenCode | `opencode mcp add notes --url YOUR_MCP_URL` | `/mcps`, or `opencode mcp auth notes` | Metadata document `https://opencode.ai/oauth/opencode/client.json`, else registration |
+| Codex | `codex mcp add notes --url YOUR_MCP_URL` | `codex mcp login notes` (`add` also starts it) | Metadata document `https://chatgpt.com/oauth/codex/client.json` |
+| Gemini CLI | `gemini mcp add --transport http notes YOUR_MCP_URL` | `/mcp auth notes` | Dynamic Client Registration |
+| Antigravity | Add a custom server, or `serverUrl` in `~/.gemini/config/mcp_config.json` (below) | Authenticate in the app, or `/mcp` in the CLI, then paste the code | Metadata document or registration |
 
 `YOUR_MCP_URL` is the `McpUrl` output, such as `https://d1234abcdef8.cloudfront.net/mcp`.
 
