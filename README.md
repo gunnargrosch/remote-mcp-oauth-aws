@@ -63,6 +63,24 @@ npm run add-user -- you@example.com
 
 ## Connect an agent
 
+Give the agent the MCP URL from the stack outputs. Nothing else goes in its config: no client ID, secret or token. Any client that implements [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) works, which means it:
+
+- Finds the sign-in from the `401` challenge (or the `/.well-known/oauth-protected-resource/mcp` metadata),
+- Identifies itself with a Client ID Metadata Document, or registers with Dynamic Client Registration,
+- Signs in with PKCE and sends `resource`,
+- Gets the code back on a loopback port or an `https` redirect.
+
+| Client | Add the server | Sign in | Identifies itself with | Checked |
+|---|---|---|---|---|
+| Kiro CLI | `url` in `.kiro/settings/mcp.json` (below) | `Ctrl+Y` when it says `notes requires OAuth` | Metadata document `https://kiro.dev/oauth/client-metadata.json` | Tested with 3.14.0: sign-in and tool calls |
+| Claude Code | `claude mcp add --transport http notes YOUR_MCP_URL` | `/mcp`, then choose the server | Metadata document `https://claude.ai/oauth/claude-code-client-metadata` | Its client ID tested by `npm run test:live`; commands from [its docs](https://code.claude.com/docs/en/mcp) |
+| OpenCode | `opencode mcp add notes --url YOUR_MCP_URL` | `/mcps`, or `opencode mcp auth notes` | Metadata document `https://opencode.ai/oauth/opencode/client.json`, else registration | Tested with 1.18.35, which registered: sign-in and tool calls |
+| Codex | `codex mcp add notes --url YOUR_MCP_URL` | `codex mcp login notes` (`add` also starts it) | Metadata document `https://chatgpt.com/oauth/codex/client.json` | Tested with 0.180.0: sign-in |
+| Gemini CLI | `gemini mcp add --transport http notes YOUR_MCP_URL` | `/mcp auth notes` | Dynamic Client Registration | From [its docs](https://geminicli.com/docs/tools/mcp-server/), December 2026 |
+| Antigravity | Add a custom server, or `serverUrl` in `~/.gemini/config/mcp_config.json` (below) | Authenticate in the app, or `/mcp` in the CLI, then paste the code | Metadata document or registration | From [its docs](https://antigravity.google/docs/mcp), December 2026 |
+
+`YOUR_MCP_URL` is the `McpUrl` output, such as `https://d1234abcdef8.cloudfront.net/mcp`.
+
 **Kiro.** In `.kiro/settings/mcp.json` (workspace) or `~/.kiro/settings/mcp.json` (all workspaces):
 
 ```json
@@ -75,17 +93,23 @@ npm run add-user -- you@example.com
 }
 ```
 
-In Kiro CLI, a workspace config loads after you choose to trust the workspace. When it says `notes requires OAuth`, press `Ctrl+Y`, open the URL it prints (it's also on your clipboard), and sign in. Kiro identifies itself with its Client ID Metadata Document (`https://kiro.dev/oauth/client-metadata.json`), so the consent page says "Identified by kiro.dev".
+A workspace config loads after you choose to trust the workspace. When Kiro CLI says `notes requires OAuth`, press `Ctrl+Y`, open the URL it prints (it's also on your clipboard), and sign in. The consent page says "Identified by kiro.dev".
 
-**Claude Code.**
+**Antigravity.** In `~/.gemini/config/mcp_config.json`:
 
-```bash
-claude mcp add --transport http notes https://d1234abcdef8.cloudfront.net/mcp
+```json
+{
+  "mcpServers": {
+    "notes": {
+      "serverUrl": "https://d1234abcdef8.cloudfront.net/mcp"
+    }
+  }
+}
 ```
 
-Then run `/mcp` in Claude Code and choose the server to sign in. Claude Code publishes a Client ID Metadata Document (`https://claude.ai/oauth/claude-code-client-metadata`), and the live test signs in with that client ID.
+Antigravity sends the sign-in back to a page on `antigravity.google` instead of a port on your computer, and you paste the code it shows into the app or CLI.
 
-Any other client that supports MCP authorization works the same way: give it the URL.
+A client that isn't listed here and follows the spec should work the same way. If you test one, a pull request with its row is welcome.
 
 ## Make it yours
 
