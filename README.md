@@ -6,6 +6,11 @@ It implements the authorization part of the [MCP specification (2026-07-28)](htt
 
 ## What's in it
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+  <img alt="Architecture: the MCP client calls Amazon CloudFront, which forwards to an API Gateway HTTP API and one Lambda function that uses DynamoDB and AWS KMS. The browser signs in through CloudFront and Amazon Cognito's managed login, and the code goes back to the client on localhost. AWS WAF is optional, in front of CloudFront." src="docs/architecture-light.png">
+</picture>
+
 ```
  MCP client (Kiro, Claude Code, ...)
    │  POST /mcp ──────────────► 401 + WWW-Authenticate: resource_metadata=...
