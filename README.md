@@ -153,7 +153,7 @@ npx cdk destroy RemoteMcpOauthWaf -c waf=true --exclusively
 
 Keep `--exclusively`. With `-c waf=true` the main stack depends on the WAF stack, and without the flag `cdk destroy` deletes the main stack too.
 
-WAF counts requests in the background, so a burst gets through before the block starts: in my test with `-c wafLimit=10`, the 23rd request in 35 seconds was the first one blocked.
+WAF counts requests in the background, so a burst gets through before the block starts: With `-c wafLimit=10` and one request a second, the 23rd request, at 35 seconds, was the first one blocked.
 
 Without WAF, the server still limits registrations per address and in total, and API Gateway throttles the sign-in routes for all callers together.
 
